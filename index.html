@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finwiser - AI Financial Advisor</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    @import url('https://rsms.me/inter/inter.css');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(16,185,129,0.12), transparent 30%),
+        radial-gradient(circle at top right, rgba(59,130,246,0.12), transparent 30%),
+        linear-gradient(135deg, #06121c 0%, #0a1623 45%, #071018 100%);
+      color: #e5eef7;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #34d399, #22d3ee, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .tab-active {
+      background: linear-gradient(90deg, rgba(16,185,129,0.18), rgba(34,211,238,0.18));
+      border-color: rgba(52, 211, 153, 0.8);
+      color: #d1fae5;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.18);
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(16,185,129,0.22), transparent 25%),
+        radial-gradient(circle at 80% 10%, rgba(34,211,238,0.18), transparent 22%),
+        radial-gradient(circle at 50% 100%, rgba(59,130,246,0.16), transparent 25%);
+      pointer-events: none;
+      filter: blur(10px);
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      height: 320px;
+    }
+
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 420px;
+      }
+    }
+
+    .grid-pattern {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .section-title {
+      letter-spacing: -0.02em;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
+    <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-blue-500 flex items-center justify-center text-slate-950 font-extrabold shadow-lg shadow-emerald-500/20">
+          ₿
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold gradient-text">Finwiser</h1>
+          <p class="text-xs text-slate-400 -mt-1">AI Financial Advisor</p>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center space-x-8 text-sm">
+        <a href="#features" class="text-slate-300 hover:text-emerald-300 transition">Features</a>
+        <a href="#ui-ux" class="text-slate-300 hover:text-emerald-300 transition">UI/UX</a>
+        <a href="#reporting" class="text-slate-300 hover:text-emerald-300 transition">Analytics</a>
+        <a href="#tech" class="text-slate-300 hover:text-emerald-300 transition">Tech Stack</a>
+        <a href="#roadmap" class="text-slate-300 hover:text-emerald-300 transition">Roadmap</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container mx-auto px-6 py-12">
+
+    <!-- HERO -->
+    <section id="intro" class="relative overflow-hidden mb-24">
+      <div class="hero-glow"></div>
+      <div class="grid-pattern glass rounded-[32px] p-10 md:p-16 relative">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 text-emerald-300 text-sm mb-6">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Smart finance powered by AI
+            </div>
+
+            <h2 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6 section-title">
+              Your <span class="gradient-text">personal finance companion</span> for smarter money decisions
+            </h2>
+
+            <p class="text-slate-300 text-lg leading-8 max-w-2xl mb-8">
+              Finwiser helps users track expenses, analyze spending behavior, build budgets,
+              and receive intelligent financial guidance through a premium AI-powered experience.
+            </p>
+
+            <div class="flex flex-wrap gap-4">
+              <a href="#features" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-semibold shadow-lg shadow-emerald-500/20 hover:scale-105 transition">
+                Explore Features
+              </a>
+              <a href="#reporting" class="px-6 py-3 rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white/10 transition">
+                View Analytics
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 mt-10">
+              <div class="glass rounded-2xl p-4">
+                <p class="text-2xl font-bold text-white">95%</p>
+                <p class="text-sm text-slate-400">Tracking accuracy</p>
+              </div>
+              <div class="glass rounded-2xl p-4">
+                <p class="text-2xl font-bold text-white">24/7</p>
+                <p class="text-sm text-slate-400">AI insights</p>
+              </div>
+              <div class="glass rounded-2xl p-4">
+                <p class="text-2xl font-bold text-white">Secure</p>
+                <p class="text-sm text-slate-400">Privacy-first</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-center">
+            <div class="relative w-[320px] h-[620px] rounded-[42px] bg-slate-950 border border-white/10 shadow-2xl shadow-cyan-500/10 p-4">
+              <div class="absolute inset-x-0 top-3 flex justify-center">
+                <div class="w-24 h-2 bg-slate-700 rounded-full"></div>
+              </div>
+
+              <div class="h-full w-full rounded-[32px] overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border border-white/5 p-4 flex flex-col">
+                <div class="flex justify-between items-center mb-5 mt-4">
+                  <div>
+                    <p class="text-slate-400 text-xs">Welcome back</p>
+                    <h3 class="text-white font-semibold">Justice</h3>
+                  </div>
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400/20 to-cyan-400/20 flex items-center justify-center border border-white/10">
+                    💳
+                  </div>
+                </div>
+
+                <div class="glass rounded-3xl p-5 mb-4">
+                  <p class="text-slate-400 text-xs mb-1">Total Balance</p>
+                  <h4 class="text-3xl font-bold text-white">$24,580.00</h4>
+                  <p class="text-emerald-300 text-sm mt-2">+12.4% this month</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                  <div class="glass rounded-2xl p-4">
+                    <p class="text-slate-400 text-xs">Income</p>
+                    <p class="text-white font-semibold mt-1">$5,200</p>
+                  </div>
+                  <div class="glass rounded-2xl p-4">
+                    <p class="text-slate-400 text-xs">Expenses</p>
+                    <p class="text-white font-semibold mt-1">$2,140</p>
+                  </div>
+                </div>
+
+                <div class="glass rounded-3xl p-4 mb-4">
+                  <div class="flex justify-between items-center mb-3">
+                    <p class="text-white font-medium">AI Recommendation</p>
+                    <span class="text-xs px-2 py-1 rounded-full bg-emerald-400/15 text-emerald-300">Smart Tip</span>
+                  </div>
+                  <p class="text-sm text-slate-300 leading-6">
+                    You can save <span class="text-emerald-300 font-semibold">$180/month</span> by reducing dining and optimizing subscriptions.
+                  </p>
+                </div>
+
+                <div class="mt-auto grid grid-cols-5 gap-2 p-3 glass rounded-2xl">
+                  <div class="flex flex-col items-center p-2 rounded-xl bg-emerald-400/15 border border-emerald-400/20">
+                    <span class="text-lg">🏠</span>
+                    <span class="text-[10px] text-emerald-300">Home</span>
+                  </div>
+                  <div class="flex flex-col items-center p-2">
+                    <span class="text-lg">💳</span>
+                    <span class="text-[10px] text-slate-400">Trans.</span>
+                  </div>
+                  <div class="flex flex-col items-center p-2">
+                    <span class="text-lg">📊</span>
+                    <span class="text-[10px] text-slate-400">Budget</span>
+                  </div>
+                  <div class="flex flex-col items-center p-2">
+                    <span class="text-lg">🤖</span>
+                    <span class="text-[10px] text-slate-400">AI</span>
+                  </div>
+                  <div class="flex flex-col items-center p-2">
+                    <span class="text-lg">⚙️</span>
+                    <span class="text-[10px] text-slate-400">Settings</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="mb-24">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl md:text-4xl font-bold section-title gradient-text">Core Features</h3>
+        <p class="text-slate-400 mt-3 max-w-2xl mx-auto">
+          Explore the intelligent capabilities that make FinAIWise a next-generation financial advisor.
+        </p>
+      </div>
+
+      <div class="max-w-5xl mx-auto">
+        <div id="tabs-container" class="flex flex-wrap justify-center gap-3 mb-8">
+          <button data-tab="tracking" class="tab-button px-5 py-3 text-sm md:text-base font-medium rounded-2xl border border-white/10 bg-white/5 text-slate-300 transition-all tab-active">Automated Tracking</button>
+          <button data-tab="budgeting" class="tab-button px-5 py-3 text-sm md:text-base font-medium rounded-2xl border border-white/10 bg-white/5 text-slate-300 transition-all">Budgeting & Goals</button>
+          <button data-tab="spending" class="tab-button px-5 py-3 text-sm md:text-base font-medium rounded-2xl border border-white/10 bg-white/5 text-slate-300 transition-all">AI Spending Advisor</button>
+          <button data-tab="investment" class="tab-button px-5 py-3 text-sm md:text-base font-medium rounded-2xl border border-white/10 bg-white/5 text-slate-300 transition-all">AI Investment Advisor</button>
+          <button data-tab="habits" class="tab-button px-5 py-3 text-sm md:text-base font-medium rounded-2xl border border-white/10 bg-white/5 text-slate-300 transition-all">Habit Tracker</button>
+        </div>
+
+        <div id="tab-content" class="glass rounded-[28px] p-8 md:p-10">
+          <div data-content="tracking" class="tab-pane space-y-4">
+            <h4 class="text-2xl font-semibold text-white">Automated Expense & Income Tracking</h4>
+            <ul class="space-y-3 text-slate-300 leading-7">
+              <li>• <strong class="text-emerald-300">Bank Message Sync:</strong> Securely parses transaction details from bank SMS using NLP to automatically categorize spending.</li>
+              <li>• <strong class="text-emerald-300">Manual Transaction Entry:</strong> A clean and frictionless interface for adding cash or uncaptured transactions.</li>
+              <li>• <strong class="text-emerald-300">Account Aggregation:</strong> Future support for securely linked bank accounts and real-time transaction fetching.</li>
+            </ul>
+          </div>
+
+          <div data-content="budgeting" class="tab-pane space-y-4 hidden">
+            <h4 class="text-2xl font-semibold text-white">Budgeting & Financial Goals</h4>
+            <ul class="space-y-3 text-slate-300 leading-7">
+              <li>• <strong class="text-emerald-300">Budget Creation:</strong> Set monthly or weekly budgets with visual progress and category tracking.</li>
+              <li>• <strong class="text-emerald-300">Smart Alerts:</strong> Get notified when you approach or exceed your spending limits.</li>
+              <li>• <strong class="text-emerald-300">Goal Planning:</strong> Define financial goals and receive AI-estimated contribution plans.</li>
+            </ul>
+          </div>
+
+          <div data-content="spending" class="tab-pane space-y-4 hidden">
+            <h4 class="text-2xl font-semibold text-white">AI Spending Advisor</h4>
+            <ul class="space-y-3 text-slate-300 leading-7">
+              <li>• <strong class="text-emerald-300">Pattern Analysis:</strong> Detects recurring expenses, overspending categories, and spending behavior trends.</li>
+              <li>• <strong class="text-emerald-300">Personalized Tips:</strong> Suggests ways to cut unnecessary costs and optimize monthly savings.</li>
+              <li>• <strong class="text-emerald-300">What-if Simulations:</strong> Shows projected savings from lifestyle and spending adjustments.</li>
+            </ul>
+          </div>
+
+          <div data-content="investment" class="tab-pane space-y-4 hidden">
+            <h4 class="text-2xl font-semibold text-white">AI Investment Advisor</h4>
+            <ul class="space-y-3 text-slate-300 leading-7">
+              <li>• <strong class="text-emerald-300">Risk Profiling:</strong> Understands user tolerance through guided questionnaires.</li>
+              <li>• <strong class="text-emerald-300">Recommendations:</strong> Suggests suitable investment categories like ETFs and mutual funds.</li>
+              <li>• <strong class="text-emerald-300">Growth Forecasting:</strong> Visualizes long-term returns with realistic market disclaimers.</li>
+            </ul>
+          </div>
+
+          <div data-content="habits" class="tab-pane space-y-4 hidden">
+            <h4 class="text-2xl font-semibold text-white">Financial Habit Tracker</h4>
+            <ul class="space-y-3 text-slate-300 leading-7">
+              <li>• <strong class="text-emerald-300">Gamified Rewards:</strong> Build strong money habits with streaks, badges, and milestones.</li>
+              <li>• <strong class="text-emerald-300">Check-ins:</strong> Weekly and monthly reviews of progress and financial behavior.</li>
+              <li>• <strong class="text-emerald-300">Financial Literacy:</strong> Bite-sized educational content for better money decisions.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UI/UX -->
+    <section id="ui-ux" class="mb-24">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl md:text-4xl font-bold section-title gradient-text">UI / UX Design</h3>
+        <p class="text-slate-400 mt-3">A clean, futuristic, and trust-focused design system for finance management.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="glass rounded-[30px] p-8">
+          <h4 class="text-2xl font-semibold text-white mb-5">Key Design Principles</h4>
+          <ul class="space-y-4 text-slate-300 leading-7">
+            <li><span class="text-emerald-300 font-semibold">✓ Dashboard-first layout:</span> Gives users an instant overview of savings, spending, and AI insights.</li>
+            <li><span class="text-emerald-300 font-semibold">✓ Bottom navigation:</span> Ensures fast access to transactions, budgets, advisor tools, and settings.</li>
+            <li><span class="text-emerald-300 font-semibold">✓ Minimal cognitive load:</span> Clean sections, clear hierarchy, and visual breathing space.</li>
+            <li><span class="text-emerald-300 font-semibold">✓ Trust-building theme:</span> Dark premium palette with neon finance accents for modern credibility.</li>
+            <li><span class="text-emerald-300 font-semibold">✓ AI clarity:</span> Insights are shown in digestible, human-readable cards instead of cluttered dashboards.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-[30px] p-8">
+          <h4 class="text-2xl font-semibold text-white mb-5">App Navigation Structure</h4>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+              <p class="text-2xl mb-2"></p>
+              <h5 class="text-white font-semibold">Dashboard</h5>
+              <p class="text-sm text-slate-400 mt-1">Snapshot of finances and AI guidance.</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+              <p class="text-2xl mb-2"></p>
+              <h5 class="text-white font-semibold">Transactions</h5>
+              <p class="text-sm text-slate-400 mt-1">Detailed history of all income and expenses.</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+              <p class="text-2xl mb-2"></p>
+              <h5 class="text-white font-semibold">Budgets</h5>
+              <p class="text-sm text-slate-400 mt-1">Track category targets and financial goals.</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+              <p class="text-2xl mb-2"></p>
+              <h5 class="text-white font-semibold">AI Advisor</h5>
+              <p class="text-sm text-slate-400 mt-1">Smart financial suggestions and projections.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTING -->
+    <section id="reporting" class="mb-24">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl md:text-4xl font-bold section-title gradient-text">Reporting & Analytics</h3>
+        <p class="text-slate-400 mt-3">
+          Interactive visualizations help users understand their money flow at a glance.
+        </p>
+      </div>
+
+      <div class="glass rounded-[30px] p-8 md:p-10 max-w-4xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div class="chart-container">
+            <canvas id="spendingChart"></canvas>
+          </div>
+
+          <div>
+            <h4 class="text-2xl font-semibold text-white mb-4">Expense Breakdown</h4>
+            <p class="text-slate-300 leading-7 mb-6">
+              Users can view category-based reports for food, transport, bills, shopping,
+              and entertainment. AI can then provide tailored suggestions based on patterns.
+            </p>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center justify-between rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+                <span class="text-slate-300">Savings Potential</span>
+                <span class="text-emerald-300 font-semibold">$250/mo</span>
+              </div>
+              <div class="flex items-center justify-between rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+                <span class="text-slate-300">Highest Expense</span>
+                <span class="text-cyan-300 font-semibold">Food & Drink</span>
+              </div>
+              <div class="flex items-center justify-between rounded-2xl bg-white/5 border border-white/10 px-4 py-3">
+                <span class="text-slate-300">Budget Health</span>
+                <span class="text-blue-300 font-semibold">Stable</span>
+              </div>
+            </div>
+
+            <button id="randomizeDataBtn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-semibold hover:scale-105 transition">
+              Refresh Analytics
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH -->
+    <section id="tech" class="mb-24">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl md:text-4xl font-bold section-title gradient-text">Technical Foundation</h3>
+        <p class="text-slate-400 mt-3">Built for security, intelligence, and modern mobile performance.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass rounded-[24px] p-6">
+          <div class="text-3xl mb-3">🔒</div>
+          <h4 class="text-lg font-bold text-white mb-2">Security & Privacy</h4>
+          <p class="text-sm text-slate-400 leading-6">
+            On-device SMS parsing, encrypted storage, and privacy-first architecture.
+          </p>
+        </div>
+
+        <div class="glass rounded-[24px] p-6">
+          <div class="text-3xl mb-3">🤖</div>
+          <h4 class="text-lg font-bold text-white mb-2">AI/ML Models</h4>
+          <p class="text-sm text-slate-400 leading-6">
+            NLP for transaction parsing, intelligent spending analysis, and forecasting pipelines.
+          </p>
+        </div>
+
+        <div class="glass rounded-[24px] p-6">
+          <div class="text-3xl mb-3">🧩</div>
+          <h4 class="text-lg font-bold text-white mb-2">APIs & Libraries</h4>
+          <p class="text-sm text-slate-400 leading-6">
+            Lightweight charting, mobile-first frameworks, and scalable AI integrations.
+          </p>
+        </div>
+
+        <div class="glass rounded-[24px] p-6">
+          <div class="text-3xl mb-3">📱</div>
+          <h4 class="text-lg font-bold text-white mb-2">Platform Choice</h4>
+          <p class="text-sm text-slate-400 leading-6">
+            Best suited for iOS and Android mobile apps with smooth native-like experience.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap" class="mb-16">
+      <div class="text-center mb-12">
+        <h3 class="text-3xl md:text-4xl font-bold section-title gradient-text">Roadmap & Monetization</h3>
+        <p class="text-slate-400 mt-3">A scalable future for AI-driven personal finance.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div class="glass rounded-[28px] p-8">
+          <h4 class="text-2xl font-semibold text-white mb-4">Monetization Strategy</h4>
+          <ul class="space-y-3 text-slate-300 leading-7">
+            <li>• <strong class="text-emerald-300">Freemium Model:</strong> Essential finance tools free, premium AI features via subscription.</li>
+            <li>• <strong class="text-emerald-300">Advisor Referrals:</strong> Ethical partnerships with financial consultants and platforms.</li>
+            <li>• <strong class="text-emerald-300">Insights Tier:</strong> Advanced investment and forecasting features for power users.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-[28px] p-8">
+          <h4 class="text-2xl font-semibold text-white mb-4">Future Enhancements</h4>
+          <ul class="space-y-3 text-slate-300 leading-7">
+            <li>• Bill payment reminders and integrations</li>
+            <li>• Debt management and credit health tools</li>
+            <li>• Family budgeting and shared accounts</li>
+            <li>• Voice-enabled AI financial coach</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-white/10 bg-slate-950/70">
+    <div class="container mx-auto px-6 py-6 text-center text-slate-400">
+      <p>&copy; 2026 Finwiser. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const tabsContainer = document.getElementById('tabs-container');
+      const tabButtons = tabsContainer.querySelectorAll('.tab-button');
+      const tabPanes = document.getElementById('tab-content').querySelectorAll('.tab-pane');
+
+      tabsContainer.addEventListener('click', (e) => {
+        if (e.target.classList.contains('tab-button')) {
+          const tabName = e.target.dataset.tab;
+
+          tabButtons.forEach(button => {
+            button.classList.remove('tab-active');
+          });
+          e.target.classList.add('tab-active');
+
+          tabPanes.forEach(pane => {
+            if (pane.dataset.content === tabName) {
+              pane.classList.remove('hidden');
+            } else {
+              pane.classList.add('hidden');
+            }
+          });
+        }
+      });
+
+      const chartData = {
+        labels: ['Food & Drink', 'Transportation', 'Shopping', 'Bills', 'Entertainment'],
+        datasets: [{
+          label: 'Spending',
+          data: [420, 180, 240, 320, 140],
+          backgroundColor: [
+            '#34D399',
+            '#22D3EE',
+            '#60A5FA',
+            '#F59E0B',
+            '#A78BFA'
+          ],
+          borderColor: '#0b1220',
+          borderWidth: 4,
+          hoverOffset: 6
+        }]
+      };
+
+      const chartConfig = {
+        type: 'doughnut',
+        data: chartData,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#cbd5e1',
+                padding: 18,
+                font: {
+                  size: 12
+                }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  let label = context.label || '';
+                  if (label) label += ': ';
+                  if (context.parsed !== null) {
+                    label += new Intl.NumberFormat('en-US', {
+                      style: 'currency',
+                      currency: 'USD'
+                    }).format(context.parsed);
+                  }
+                  return label;
+                }
+              }
+            }
+          }
+        }
+      };
+
+      const ctx = document.getElementById('spendingChart').getContext('2d');
+      const spendingChart = new Chart(ctx, chartConfig);
+
+      document.getElementById('randomizeDataBtn').addEventListener('click', () => {
+        spendingChart.data.datasets.forEach(dataset => {
+          dataset.data = dataset.data.map(() => Math.floor(Math.random() * 500) + 80);
+        });
+        spendingChart.update();
+      });
+    });
+  </script>
+</body>
+</html>
